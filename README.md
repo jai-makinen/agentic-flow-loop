@@ -1,8 +1,8 @@
 # google_sheet_to_s3
 
 Lambda that pulls a Google Sheet daily and writes a timestamped CSV
-snapshot to S3. Implements the design in
-`output/google_sheet_upload_to_s3_2026_09_26_2122.md`.
+snapshot to S3. The design notes live in the local `output/` folder, which
+is not published; this README documents the implemented behaviour.
 
 ## What's here
 - `src/google_sheet_to_s3/` — the Lambda application code.
@@ -25,8 +25,8 @@ plaintext env var), secret name `google-sheet-to-s3/service-account-key`
 by default, overridable via `GOOGLE_SERVICE_ACCOUNT_SECRET_NAME`.
 
 The sheet ID/tab are still placeholders — the business hasn't provided
-the real sheet yet (plan section 4/11). No code change is needed once
-they do: just update the SSM parameters.
+the real sheet yet. No code change is needed once they do: just update
+the SSM parameters.
 
 ## Running tests
 ```
@@ -38,9 +38,9 @@ pytest tests/
 
 ## What's NOT done yet
 - Infrastructure as code (S3 bucket + lifecycle rules, IAM role, EventBridge
-  Scheduler rule, CloudWatch alarms) — plan section 10, steps 4-7. This run
-  only implements the Lambda application code.
+  Scheduler rule, CloudWatch alarms) is not written yet. This run only
+  implements the Lambda application code.
 - A real-credential smoke test. Everything here is verified with mocks;
   before relying on the schedule, run it once against a real (test) Google
-  Sheet and a real S3 bucket per plan section 10, step 8.
-- The real sheet ID/tab, pending the office (plan section 11).
+  Sheet and a real S3 bucket.
+- The real sheet ID/tab, pending the business.
