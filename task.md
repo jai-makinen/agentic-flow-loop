@@ -9,7 +9,7 @@ This workspace runs one task at a time. See "Current Task" below for what is act
   Prepare a set of questions in AWS certificate exam style: https://aws.amazon.com/certification/certified-solutions-architect-associate/, cite the AWS documentation each answer is grounded in. log covered topics to "Coverage" section in progress.md
   I've studied only for a week, please limit the scope to IAM, and fundamentals of networking, EC2, S3, CloudFormation: even though that's very narrow scope but to begin with.   
 -spawn another agent to review the question and answer candidate(s) to
--align with AWS certificate style, content and scope
+-align with SAA-style scenario with an architecture trade-off, content and scope
 -spawn another agent to validate the answer candidates 
 -if applicable compare cross-vendor exam style for question, answer ideas 
 
