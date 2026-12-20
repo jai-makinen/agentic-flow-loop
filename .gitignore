@@ -2,3 +2,21 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Local tool settings (per-machine, not shared)
+.claude/settings.local.json
+
+# Credentials and secrets -- never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+credentials.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
