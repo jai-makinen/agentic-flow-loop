@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Date -Format \"yyyy-MM-dd HH:mm:ss zzz\"; [System.TimeZoneInfo]::Local.Id)",
+      "PowerShell(Get-Date *)",
+      "Skill(update-config)",
+      "Skill(update-config:*)"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Run the agentic workflow loop for this workspace. Read and follow loop_instructions.md.

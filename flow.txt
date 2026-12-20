@@ -1,0 +1,13 @@
+assess task
+collect data?
+plan
+ask review from another agent
+gate: plan review
+
+code
+test-by dry running
+if files you provide are new, continue 
+if you're changing existing files, gate: human review
+
+
+
