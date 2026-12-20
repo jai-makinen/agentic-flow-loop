@@ -1,17 +1,25 @@
 # Loop Progress
 
 ## Next Run Should
-- Run the current task `SAA_C03_1` (AWS Certified Solutions Architect - Associate study aid, Deliverable Type: `plan`): produce a set of 5-7 multiple choice/multiple response questions in AWS exam style, scoped to IAM and fundamentals of networking, EC2, S3, CloudFormation.
+- Produce a second question set for the current task `SAA_C03_1` (AWS Certified Solutions Architect - Associate study aid, Deliverable Type: `plan`), broadening scope beyond the initial five topic areas (e.g. add RDS, Lambda, containers, or high-availability design) as study progresses; bump the slug suffix (e.g. `SAA_C03_2`).
 - Each question must include answer options plus a reasoning for each answer choice, with every answer grounded in cited AWS documentation.
 - Follow the loop process: assess → collect data → plan → spawn a peer agent to review the Q&A candidates for AWS exam style/scope → spawn a second agent to validate the answer candidates → gate: plan review.
-- Write the question set to a new deliverable `output/SAA_C03_1_YYYY_MM_DD_HHMM.md` (Europe/Helsinki time), update `output/daily-review.md`, and log covered topics in the "Coverage" section of this file.
-- On later runs, broaden the scope beyond the initial five topic areas as study progresses, producing new question sets (bump the slug suffix, e.g. `SAA_C03_2`).
+- Write the question set to a new deliverable `output/<slug>_YYYY_MM_DD_HHMM.md` (Europe/Helsinki time), update `output/daily-review.md`, and log covered topics in the "Coverage" section of this file.
 
 ## Coverage
-- (empty — each run appends the topics and question-set slugs it covered, e.g. `2026-12-20 SAA_C03_1: IAM, networking, EC2, S3, CloudFormation fundamentals`)
+- 2026-12-20 SAA_C03_1: IAM (policy evaluation/explicit Deny; roles & instance profiles vs long-term credentials, pre-signed URLs), networking fundamentals (public-subnet reachability, security groups vs NACLs, NAT gateway for private subnets), EC2 (EBS vs instance store durability), S3 (versioning + lifecycle on noncurrent versions), CloudFormation (change sets) — 7 questions in `output/SAA_C03_1_2026_12_20_1014.md`
 
 
 ## Last Run
+- Date: 2026-12-20 10:14 EET (first run on SAA_C03_1)
+- Task active: `SAA_C03_1`, Deliverable Type: `plan`
+- Summary: Produced the first question set (7 questions) in AWS SAA-C03 exam style, scoped to IAM and fundamentals of networking, EC2, S3, CloudFormation. Followed the loop process: drafted candidates, spawned a peer agent for style/scope review (caught 3 fixable issues: duplicated correct pair in Q2, A/C ambiguity in Q3, implicit joint-goal constraint in Q6) and a second agent to validate answers against AWS docs (all 7 correct answers confirmed, all URLs authoritative, plus a cross-vendor style note). Passed the plan-review gate after revisions. No blockers; no human-review gate triggered (plan deliverable, new files only).
+- Files checked: `task.md`, `progress.md`, `loop_instructions.md`, `note-prompt.md`, prior `output/*.md`
+- Output produced: `output/SAA_C03_1_2026_12_20_1014.md` (new deliverable), `output/daily-review.md` (overwritten), `progress.md` (this update)
+- Next run: second question set broadening scope beyond the initial five topic areas (slug `SAA_C03_2`).
+- Needs human review: none.
+
+## Last Run (previous)
 - Date: 2026-09-27 21:12 EEST (run 6 of the day)
 - Task active: `google_sheet_upload_to_s3`, Deliverable Type: `code` (switched from `plan` this run)
 - Summary: Implemented the Lambda application code (Sheets fetch → CSV → S3 put, plan section 10 steps 1-3) against the finalized v2 plan, with mocked dry-run tests. Followed the new loop process end to end: self-reviewed the implementation plan, then had another agent peer-review the actual code, which caught and led to fixing 4 real issues (missing real-client construction in `handler.py`, an overly broad exception handler masking real SSM errors in `config.py`, an unquoted Sheets API range in `sheets_client.py`, and one dead constant). Ran `pytest tests/` (5/5 pass) as the dry-run/test step. All files touched were new, so the file-scope human-review gate did not trigger.
@@ -19,7 +27,7 @@
 - Output produced: `output/daily-review.md` (overwritten), `output/google_sheet_upload_to_s3_2026_09_27_2112.md` (new deliverable — code summary), `src/google_sheet_to_s3/*.py`, `tests/*`, `requirements.txt`, `requirements-dev.txt`, `.gitignore`, `README.md`, `progress.md` (this update)
 
 ## Current Status
-- Active task: `SAA_C03_1` — AWS Certified Solutions Architect - Associate study aid (Deliverable Type: `plan`). No runs yet; the first run should produce a set of 5-7 exam-style questions scoped to IAM and fundamentals of networking, EC2, S3, CloudFormation (see "Next Run Should").
+- Active task: `SAA_C03_1` — AWS Certified Solutions Architect - Associate study aid (Deliverable Type: `plan`). First run complete (2026-12-20): 7 exam-style questions delivered in `output/SAA_C03_1_2026_12_20_1014.md`, covering IAM, networking, EC2, S3, CloudFormation fundamentals. Next run should broaden scope (slug `SAA_C03_2`).
 - Superseded: `google_sheet_upload_to_s3` (archived in `task_old.md`). Its Lambda application code is implemented and dry-run tested, but infrastructure as code (bucket, IAM, EventBridge rule, CloudWatch alarms) was never built and is no longer the active task.
 
 ## Decisions Made
